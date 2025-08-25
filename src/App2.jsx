@@ -2,21 +2,21 @@ import {useEffect,useState} from 'react';
 import { loadNewMod } from './utilities/utilityFunctions';
 import { store } from './store'; 
 import { useSelector } from 'react-redux';
+import { RouterProvider } from 'react-router';
+import router from './router.jsx';
+
 const App2 = ({width,height}) => {
-const [WelcomeMod,setWelcomeMod] = useState(null);
+  //const [WelcomeMod,setWelcomeMod] = useState(null);
+  const dispSpinner =  useSelector((state) =>state.appSettings.showSpinner);
 
-const dispSpinner =  useSelector((state) =>state.appSettings.showSpinner);
+  const dispModal =  useSelector((state) =>state.appSettings?.showDefaultModal);
+    useEffect(()=>{
+      //URLTokenInterpreter();
+      loadNewMod(import.meta.env.VITE_MODAL_MODULE_NAME,(mod)=>{store.components.modalBaseModule = mod.default});
+      loadNewMod(import.meta.env.VITE_LOADING_MODULE_NAME,(mod)=>{store.components.loadingModule = mod.default});
+      //eslint-disable-next-line
+  },[]);
 
-const dispModal =  useSelector((state) =>state.appSettings?.showDefaultModal);
-  useEffect(()=>{
-    //URLTokenInterpreter();
-    loadNewMod(import.meta.env.VITE_WELCOME_MOD_NAME,(mod)=>{setWelcomeMod(mod)});
-    loadNewMod(import.meta.env.VITE_MODAL_MODULE_NAME,(mod)=>{store.components.modalBaseModule = mod.default});
-    loadNewMod(import.meta.env.VITE_LOADING_MODULE_NAME,(mod)=>{store.components.loadingModule = mod.default});
-    //eslint-disable-next-line
-},[]);
-
-let newMod = WelcomeMod ? <WelcomeMod.default width={width} height={height} /> : null;
 
   let modal = dispModal && store.components?.modalBaseModule ? <store.components.modalBaseModule triggerName="showDefaultModal"/> : null;
   let spinner = dispSpinner && store.components?.loadingModule ? <store.components.loadingModule /> : null;
@@ -25,7 +25,7 @@ let newMod = WelcomeMod ? <WelcomeMod.default width={width} height={height} /> :
     <div style={{width:width,height:height}}>
       {modal}
       {spinner}
-      {newMod}
+      <RouterProvider router={router} />
     </div>
   );
 };
