@@ -1,7 +1,5 @@
-import React, {useEffect, useState} from 'react';
 import Modal from "react-bootstrap/Modal";
 import {useDispatch, useSelector} from "react-redux";
-import { loadNewMod } from '../../utilities/utilityFunctions';
 import { updateAppSettings } from '../../slices/foundationSlice';
 import store from '../../store';
 
@@ -9,9 +7,8 @@ const GenericModalDefault  = (props) => {
 
     let appSettings = useSelector((state)=>state.appSettings);
     let currentModName =appSettings.modalModuleName;
-    let mainMod = Object.hasOwn(store.components,"plannedExpenseForm") ? <store.components.plannedExpenseForm /> : null;
-    console.dir(currentModName);
-    let SHOWME = null;
+    let MainMod = Object.hasOwn(store.components,currentModName) ? store.components[currentModName] : null;
+
     const dispatch = useDispatch();
 
     let modalTitle= appSettings?.modalTitle ? appSettings.modalTitle : null;
@@ -25,7 +22,7 @@ const GenericModalDefault  = (props) => {
                     <Modal.Title>{modalTitle}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    {mainMod}
+                    {MainMod ? <MainMod /> : <div>No module loaded</div>}
                 </Modal.Body>
                 <Modal.Footer>
                     <div>{footerText}</div>

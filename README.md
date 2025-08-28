@@ -2,7 +2,13 @@
 
 This Template is designed to be cloned and adapted as the basis for future applications. It is built on React, React Router, and Redux Tooklit. 
 
+## Getting started
 
+1. Duplicate the .env.example file and name it .env
+2. Install dependencies
+3. import and add routers
+4. import and add slices
+5. Import and add store.components if needed
 
 
 

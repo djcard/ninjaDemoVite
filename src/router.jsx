@@ -1,8 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import Welcome from "./components/KIM/Welcome";
 import { Welcome2 } from "./components/KIM/Welcome2";
-import financeRouter from "@djcard/kim_finance/router";
-import permissionsRouter from "@djcard/kim_permissions/router";
+//import permissionsRouter from "@djcard/kim_permissions/router"; //Demo Purposes
 
     let allRoutes =  [
         {Component:Welcome, children:[
@@ -11,6 +10,7 @@ import permissionsRouter from "@djcard/kim_permissions/router";
         ]},
         
     ] 
-//}
+	
+	//import and concat other routers like allRoutes.concat(permissionsRouter)
 
-export default createBrowserRouter(allRoutes.concat(financeRouter).concat(permissionsRouter));
+export default createBrowserRouter(allRoutes);
