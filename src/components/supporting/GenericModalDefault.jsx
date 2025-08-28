@@ -1,22 +1,21 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Modal from "react-bootstrap/Modal";
 import {useDispatch, useSelector} from "react-redux";
 import { loadNewMod } from '../../utilities/utilityFunctions';
-import { store } from "../../store";
 import { updateAppSettings } from '../../slices/foundationSlice';
+import store from '../../store';
 
 const GenericModalDefault  = (props) => {
+
     let appSettings = useSelector((state)=>state.appSettings);
     let currentModName =appSettings.modalModuleName;
+    let mainMod = Object.hasOwn(store.components,"plannedExpenseForm") ? <store.components.plannedExpenseForm /> : null;
+    console.dir(currentModName);
+    let SHOWME = null;
     const dispatch = useDispatch();
-    useEffect(()=>{
-        if(currentModName){
-            loadNewMod(currentModName,(module)=>store.components.modalModule = module.default);
-        }
-    },[currentModName])
 
     let modalTitle= appSettings?.modalTitle ? appSettings.modalTitle : null;
-    let modMod=store.components.modalModule ? <store.components.modalModule /> : null;
+
     let footerText = appSettings.modalFooterText ? appSettings.modalFooterText : null;
        let dismisser={};
         dismisser[props.triggerName]=false;
@@ -26,7 +25,7 @@ const GenericModalDefault  = (props) => {
                     <Modal.Title>{modalTitle}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    {modMod}
+                    {mainMod}
                 </Modal.Body>
                 <Modal.Footer>
                     <div>{footerText}</div>

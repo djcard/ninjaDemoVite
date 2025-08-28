@@ -3,14 +3,17 @@ import { updateAppSettings } from "../slices/foundationSlice";
 
 export const loadNewMod = (mod, callback) => {
     if(!mod) { return }
-    const v = import.meta.glob("/src/**/*.jsx");
-    //console.dir(v);
+    const v = mod.indexOf("@djcard") > -1 
+        ? import.meta.glob("/node_modules/**/**/*.jsx")
+        : import.meta.glob("/src/**/*.jsx");
     let found = Object.keys(v).filter((item)=>{
         return item.indexOf(mod) > -1;
     });
 
     if(found?.length) {
         import( found[0]  ).then(module => {
+            console.dir("Module found: " + found[0]);
+            /* @vite-ignore */
             callback(module)
         });
     } else {
