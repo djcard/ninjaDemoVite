@@ -10,7 +10,7 @@ const rootID = import.meta.env.VITE_ROOT_UUID ? import.meta.env.VITE_ROOT_UUID :
 createRoot(document.getElementById( rootID )).render(
   <StrictMode>
     <Provider store={store}>
-        <App />
+      <App />
     </Provider>
   </StrictMode>
 )

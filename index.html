@@ -8,15 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vite + React</title>
   </head>
-<body class="main" onload="resizemain()"></body>
+  <body onload="resizemain()" onresize="resizemain()">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
     <script type="text/javascript">
       function resizemain(){
-          document.getElementById("root").style.height=parseInt(document.documentElement.clientHeight);
-          document.getElementById("root").style.width=document.documentElement.clientWidth;
+          document.getElementById("root").style.height=parseInt(document.documentElement.clientHeight) + "px";
+          document.getElementById("root").style.width=document.documentElement.clientWidth + "px";
       }
-  </script>
+    </script>
   </body>
 </html>

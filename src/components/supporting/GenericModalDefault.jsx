@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react';
 import Modal from "react-bootstrap/Modal";
-import Button from "react-bootstrap/Button";
-import {connect, useDispatch, useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import { loadNewMod } from '../../utilities/utilityFunctions';
 import { store } from "../../store";
 import { updateAppSettings } from '../../slices/foundationSlice';
@@ -31,9 +30,9 @@ const GenericModalDefault  = (props) => {
                 </Modal.Body>
                 <Modal.Footer>
                     <div>{footerText}</div>
-                    <Button variant="secondary" onClick={() =>{dispatch(updateAppSettings(dismisser))}}>
+                    <button className="btn btn-secondary" onClick={() =>{dispatch(updateAppSettings(dismisser))}}>
                         Close
-                    </Button>
+                    </button>
 
                 </Modal.Footer>
             </Modal>

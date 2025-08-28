@@ -11,5 +11,8 @@ export default defineConfig({
     rollupOptions: {
       external:  ['yarn.lock']
     }
+  },
+  optimizeDeps: {
+    include: []
   }
 })

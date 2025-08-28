@@ -1,11 +1,15 @@
 import { createBrowserRouter } from "react-router";
 import Welcome from "./components/KIM/Welcome";
+import { Welcome2 } from "./components/KIM/Welcome2";
 import financeRouter from "@djcard/kim_finance/router";
 import permissionsRouter from "@djcard/kim_permissions/router";
 
     let allRoutes =  [
-        {path:"/",element:<Welcome />},
-        {path:"/booyeah",element:<div>Now in Booyeah</div>},
+        {Component:Welcome, children:[
+            {index:true,Component:Welcome2},
+            {path:"/booyeah",element:<div>Now in Booyeah</div>}
+        ]},
+        
     ] 
 //}
 

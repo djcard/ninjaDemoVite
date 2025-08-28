@@ -5,3 +5,5 @@ export const store = configureStore({
   reducer: rootReducer
 })
 store.components={};
+
+export default store;

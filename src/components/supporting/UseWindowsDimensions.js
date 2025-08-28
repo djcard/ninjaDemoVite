@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export const getWindowDimensions = () => {
-    const { innerWidth: width, innerHeight: height } = window;
+    const { clientWidth: width, clientHeight: height } = window;
 
     return {
         width,
