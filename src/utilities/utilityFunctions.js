@@ -123,3 +123,7 @@ export const listenForEnter = (e,func) => {
         func(e);
     }
 };
+
+export const randNum = (min=1,max=99) => {
+    return Math.floor(Math.random() * (max - min) ) + min;
+};
