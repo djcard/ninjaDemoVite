@@ -1,10 +1,12 @@
 import axios from 'axios';
 import { apiURL } from '../utilities/utilityFunctions';
+import store from '../store';
+import { updateAppSettings } from '../slices/foundationSlice';
 
 
 const kimaxios = axios.create({
     baseURL: apiURL(),
-    timeout: 10000,
+    timeout: 1000000,
     headers:{
         "OffsetTime":(new Date()).getTimezoneOffset()
     },
@@ -12,15 +14,20 @@ const kimaxios = axios.create({
 });
 
 kimaxios.interceptors.request.use((request)=>{
+  store.dispatch(updateAppSettings({showSpinner:true}));
     return request;
 })
 
 kimaxios.interceptors.response.use(
     (response) => {
+
+      store.dispatch(updateAppSettings({showSpinner:false}));
       return response;
     },
     (error) => {
-        console.dir(error);
+      console.dir(error);
+      store.dispatch(updateAppSettings({showSpinner:false}));
+
       if (error.response) {
         // The request was made and the server responded with a status code
         console.error('Response error:', error.response.status, error.response.data);

@@ -7,6 +7,7 @@ const GenericModalDefault  = (props) => {
 
     let appSettings = useSelector((state)=>state.appSettings);
     let currentModName =appSettings.modalModuleName;
+
     let MainMod = Object.hasOwn(store.components,currentModName) ? store.components[currentModName] : null;
 
     const dispatch = useDispatch();

@@ -12,12 +12,11 @@ export const loadNewMod = (mod, callback) => {
 
     if(found?.length) {
         import( found[0]  ).then(module => {
-            console.dir("Module found: " + found[0]);
             /* @vite-ignore */
             callback(module)
         });
     } else {
-        console.dir(`Module ${mod} not found in /src/**/*`);
+        console.dir(`Module ${mod} not found in /node_modules/**/**/*.jsx`);
         //const w = import.meta.glob("/**/*");
         //let localfound = Object.keys(w).filter((item)=>{
         //    return item.indexOf(mod) > -1;
@@ -112,7 +111,6 @@ export const lowerCaseKeys = (data) => {
 };
 
 export const makeAppTopMod = (dispatch, mod) => {
-    console.dir(mod);
     dispatch(updateAppSettings({appMainModuleName:mod}));
     //loadNewMod(mod,(module)=>store.dispatch(updateDataStore({appMainModule:module.default})));
 };
