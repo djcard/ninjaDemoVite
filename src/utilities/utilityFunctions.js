@@ -112,7 +112,6 @@ export const lowerCaseKeys = (data) => {
 
 export const makeAppTopMod = (dispatch, mod) => {
     dispatch(updateAppSettings({appMainModuleName:mod}));
-    //loadNewMod(mod,(module)=>store.dispatch(updateDataStore({appMainModule:module.default})));
 };
 
 export const listenForEnter = (e,func) => {
@@ -125,3 +124,12 @@ export const listenForEnter = (e,func) => {
 export const randNum = (min=1,max=99) => {
     return Math.floor(Math.random() * (max - min) ) + min;
 };
+
+export const contentURL = (...args) => {
+    return import.meta.env.VITE_CONTENT_URL;
+};
+
+export const closeModal = (dispatch, triggerName="showDefaultModal") => {
+    dispatch(updateAppSettings({[triggerName]:false,modalFooterText:"",modalTitle:null,modalModName:null}));
+};
+

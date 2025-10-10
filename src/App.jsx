@@ -32,7 +32,6 @@ function App() {
 
 //Load the spinner and the modal modules
 useEffect(()=>{
-  //URLTokenInterpreter();
   loadNewMod(import.meta.env.VITE_MODAL_MODULE_NAME,(mod)=>{store.components.modalBaseModule = mod.default});
   loadNewMod(import.meta.env.VITE_LOADING_MODULE_NAME,(mod)=>{store.components.loadingModule = mod.default});
   //eslint-disable-next-line
