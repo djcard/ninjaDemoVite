@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import { hideSpinner, openModal, showSpinner } from "../../utilities/utilityFunctions"
+import { hideSpinner, openModal, showSpinner } from "/src/utilities/utilityFunctions"
 import { NavLink } from "react-router";
 
 export const Welcome2 = () => {

@@ -9,3 +9,11 @@ export const correctLocation = ( localSites ) =>{
         location.href="https://" + location.hostname + ':' + location.port;
     }
 };
+
+export const fullScreen = () => {
+    if(document.fullscreenElement){
+        document.exitFullscreen();
+    } else {
+        document.getElementById(import.meta.env.VITE_ROOT_UUID).requestFullscreen();
+    }
+}

@@ -3,20 +3,26 @@ import { updateAppSettings } from "../slices/foundationSlice";
 
 export const loadNewMod = (mod, callback) => {
     if(!mod) { return }
-    const v = mod.indexOf("@djcard") > -1 
-        ? import.meta.glob("/node_modules/**/**/*.jsx")
-        : import.meta.glob("/src/**/*.jsx");
-    let found = Object.keys(v).filter((item)=>{
-        return item.indexOf(mod) > -1;
+    console.dir("Trying to load " + mod);
+    //const v = mod.indexOf("@djcard") > -1 
+    //    ? import.meta.glob("/node_modules/**/**/*.jsx")
+    //    : import.meta.glob("/src/**/*.jsx");
+    /*let found = Object.keys(v).filter((item)=>{
+        return item.toLowerCase().indexOf(mod.toLowerCase()) > -1;
     });
 
     if(found?.length) {
+        console.dir("Found Has a length");
         import( found[0]  ).then(module => {
+            console.dir("Inside the then");
+            console.dir(module);
             /* @vite-ignore */
-            callback(module)
-        });
-    } else {
-        console.dir(`Module ${mod} not found in /node_modules/**/**/*.jsx`);
+    //        callback(module)
+    //    }).catch((err)=>{
+    //        console.dir(err);
+    //    });
+    //}// else {
+   //     console.dir(`Module ${mod} not found in /node_modules/**/**/*.jsx`);
         //const w = import.meta.glob("/**/*");
         //let localfound = Object.keys(w).filter((item)=>{
         //    return item.indexOf(mod) > -1;
@@ -26,7 +32,7 @@ export const loadNewMod = (mod, callback) => {
         //        callback(module)
         //    });
         //}
-    }
+    //}*/
 };
 
 export const apiURL = (...args) => {
@@ -133,3 +139,11 @@ export const closeModal = (dispatch, triggerName="showDefaultModal") => {
     dispatch(updateAppSettings({[triggerName]:false,modalFooterText:"",modalTitle:null,modalModName:null}));
 };
 
+export const displayMessage = (dispatch, message) => {
+    
+    dispatch(updateAppSettings({message:message}));
+    setTimeout(()=>{
+        dispatch(updateAppSettings({message:""}));
+    },10000);
+
+}

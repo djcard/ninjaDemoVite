@@ -30,13 +30,6 @@ function App() {
     dispatch(updateAppSettings({screenOrientation:orientation,pageWidth:width,pageHeight:height}));
 },[width,height]);
 
-//Load the spinner and the modal modules
-useEffect(()=>{
-  loadNewMod(import.meta.env.VITE_MODAL_MODULE_NAME,(mod)=>{store.components.modalBaseModule = mod.default});
-  loadNewMod(import.meta.env.VITE_LOADING_MODULE_NAME,(mod)=>{store.components.loadingModule = mod.default});
-  //eslint-disable-next-line
-},[]);
-
 //Variables to decide whether to show the spinner or the modal or not
 const dispSpinner =  useSelector((state) =>state.appSettings.showSpinner);
 const dispModal =  useSelector((state) =>state.appSettings?.showDefaultModal);

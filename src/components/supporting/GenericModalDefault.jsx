@@ -7,8 +7,12 @@ const GenericModalDefault  = (props) => {
 
     let appSettings = useSelector((state)=>state.appSettings);
     let currentModName =appSettings.modalModuleName;
-
-    let MainMod = Object.hasOwn(store.components,currentModName) ? store.components[currentModName] : null;
+    
+    let MainMod = Object.hasOwn(store.components,currentModName) 
+        ? store.components[currentModName] 
+        : Object.hasOwn(window,"siteModel") && Object.hasOwn(window.siteModel,currentModName)
+            ? window.siteModel[currentModName]
+            : null;
 
     const dispatch = useDispatch();
 
@@ -23,7 +27,7 @@ const GenericModalDefault  = (props) => {
                     <Modal.Title>{modalTitle}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    {MainMod ? <MainMod /> : <div>No module loaded</div>}
+                    {MainMod ?  <MainMod /> : <div>No module loaded</div>}
                 </Modal.Body>
                 <Modal.Footer>
                     <div>{footerText}</div>

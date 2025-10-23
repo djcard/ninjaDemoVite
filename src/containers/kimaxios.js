@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { apiURL } from '../utilities/utilityFunctions';
-import store from '../store';
-import { updateAppSettings } from '../slices/foundationSlice';
+import { apiURL } from '/src/utilities/utilityFunctions';
+import store from '/src/store';
+import { updateAppSettings } from '/src/slices/foundationSlice';
 
 
 const kimaxios = axios.create({
