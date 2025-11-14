@@ -1,28 +1,22 @@
-import { useDispatch } from "react-redux";
 import { updateAppSettings } from "../slices/foundationSlice";
 
 export const loadNewMod = (mod, callback) => {
     if(!mod) { return }
-    console.dir("Trying to load " + mod);
-    //const v = mod.indexOf("@djcard") > -1 
-    //    ? import.meta.glob("/node_modules/**/**/*.jsx")
-    //    : import.meta.glob("/src/**/*.jsx");
-    /*let found = Object.keys(v).filter((item)=>{
-        return item.toLowerCase().indexOf(mod.toLowerCase()) > -1;
+    console.dir(`Loading module: ${mod}`);
+    const v = mod.indexOf("@djcard") > -1 
+        ? import.meta.glob("/node_modules/**/**/*.jsx")
+        : import.meta.glob("/src/**/*.jsx");
+    let found = Object.keys(v).filter((item)=>{
+        return item.indexOf(mod) > -1;
     });
 
     if(found?.length) {
-        console.dir("Found Has a length");
         import( found[0]  ).then(module => {
-            console.dir("Inside the then");
-            console.dir(module);
             /* @vite-ignore */
-    //        callback(module)
-    //    }).catch((err)=>{
-    //        console.dir(err);
-    //    });
-    //}// else {
-   //     console.dir(`Module ${mod} not found in /node_modules/**/**/*.jsx`);
+            callback(module)
+        });
+    } else {
+        console.dir(`Module ${mod} not found in /node_modules/**/**/*.jsx`);
         //const w = import.meta.glob("/**/*");
         //let localfound = Object.keys(w).filter((item)=>{
         //    return item.indexOf(mod) > -1;
@@ -32,10 +26,10 @@ export const loadNewMod = (mod, callback) => {
         //        callback(module)
         //    });
         //}
-    //}*/
+    }
 };
 
-export const apiURL = (...args) => {
+export const apiURL = () => {
     //eslint-disable-next-line
     return import.meta.env.VITE_API_URL;
     /*return (store?.getState().appSettings?.apiURL?.length
@@ -45,10 +39,11 @@ export const apiURL = (...args) => {
             : "");*/
 };
 
-export const determineScreenOrientation = (width,height) => {
-    let orientation = width > height ? "landscape" : "portrait";
-    const dispatch = useDispatch();
-    dispatch(updateAppSettings({screenOrientation:orientation}));
+export const determineScreenOrientation = () => {
+    //console.dir(width,height)
+    //let orientation = width > height ? "landscape" : "portrait";
+    //const dispatch = useDispatch();
+    //dispatch(updateAppSettings({screenOrientation:orientation}));
 };
 
 export const openModal = (dispatch, componentName, title = '', footer = '', size='', triggerName="showDefaultModal") => {
@@ -76,7 +71,7 @@ export const createDictionary = (data, key,key2) => {
 export const makeFormData = (data) => {
     let former = new FormData();
     for (let x in data) {
-        if(data.hasOwnProperty(x)) {
+        if(Object.hasOwn(data,x)) {
             former.append(x, data[x]);
         }
     }
@@ -131,7 +126,7 @@ export const randNum = (min=1,max=99) => {
     return Math.floor(Math.random() * (max - min) ) + min;
 };
 
-export const contentURL = (...args) => {
+export const contentURL = () => {
     return import.meta.env.VITE_CONTENT_URL;
 };
 

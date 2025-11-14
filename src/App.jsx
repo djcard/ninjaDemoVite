@@ -6,7 +6,7 @@ import MediaQueryTool from './utilities/MediaQueryTool';
 import { correctLocation } from "./containers/scripts";
 import { useDispatch, useSelector } from 'react-redux';
 import { updateAppSettings } from './slices/foundationSlice';
-import { loadNewMod } from './utilities/utilityFunctions';
+import { loadNewMod } from '/src/utilities/utilityFunctions';
 import store from './store';
 import { RouterProvider } from 'react-router';
 import router from './router.jsx';
@@ -29,6 +29,13 @@ function App() {
     let orientation = width > height ? "landscape" : "portrait";
     dispatch(updateAppSettings({screenOrientation:orientation,pageWidth:width,pageHeight:height}));
 },[width,height]);
+
+//Load the spinner and the modal modules
+useEffect(()=>{
+  loadNewMod(import.meta.env.VITE_MODAL_MODULE_NAME,(mod)=>{store.components.modalBaseModule = mod.default});
+  loadNewMod(import.meta.env.VITE_LOADING_MODULE_NAME,(mod)=>{store.components.loadingModule = mod.default});
+  //eslint-disable-next-line
+},[]);
 
 //Variables to decide whether to show the spinner or the modal or not
 const dispSpinner =  useSelector((state) =>state.appSettings.showSpinner);

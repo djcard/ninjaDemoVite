@@ -13,21 +13,26 @@ const kimaxios = axios.create({
     params:{}
 });
 
+let numberOfAjaxCAllPending = 0;
+
 kimaxios.interceptors.request.use((request)=>{
+  numberOfAjaxCAllPending++;
   store.dispatch(updateAppSettings({showSpinner:true}));
     return request;
 })
 
 kimaxios.interceptors.response.use(
     (response) => {
-
+      numberOfAjaxCAllPending--;
       store.dispatch(updateAppSettings({showSpinner:false}));
       return response;
     },
     (error) => {
       console.dir(error);
-      store.dispatch(updateAppSettings({showSpinner:false}));
-
+      numberOfAjaxCAllPending--;
+      if(numberOfAjaxCAllPending <= 0){
+        store.dispatch(updateAppSettings({showSpinner:false}));
+      }
       if (error.response) {
         // The request was made and the server responded with a status code
         console.error('Response error:', error.response.status, error.response.data);

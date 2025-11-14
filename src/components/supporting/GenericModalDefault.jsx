@@ -1,7 +1,7 @@
 import Modal from "react-bootstrap/Modal";
 import {useDispatch, useSelector} from "react-redux";
 import { updateAppSettings } from '../../slices/foundationSlice';
-import store from '../../store';
+import store from '/src/store';
 
 const GenericModalDefault  = (props) => {
 
@@ -27,7 +27,7 @@ const GenericModalDefault  = (props) => {
                     <Modal.Title>{modalTitle}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    {MainMod ?  <MainMod /> : <div>No module loaded</div>}
+                    {MainMod ? <MainMod /> : <div>No module loaded</div>}
                 </Modal.Body>
                 <Modal.Footer>
                     <div>{footerText}</div>
